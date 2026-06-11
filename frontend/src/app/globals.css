@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes step-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(24, 24, 27, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(24, 24, 27, 0); }
+}
+@media (prefers-color-scheme: dark) {
+  @keyframes step-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(244, 244, 245, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(244, 244, 245, 0); }
+  }
+}
+.animate-step-pulse {
+  animation: step-pulse 1.5s ease-in-out infinite;
+}
+
+/* Citation tooltip */
+.citation-marker {
+  cursor: help;
+  position: relative;
+}
+.citation-marker .citation-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  white-space: nowrap;
+}
+.citation-marker:hover .citation-tooltip {
+  display: block;
+}
